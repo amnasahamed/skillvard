@@ -7,29 +7,40 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 
 function ProgramCard({ program }: { program: Program }) {
   return (
-    <Link href={program.href} className="group block">
-      <article className="interactive-lift overflow-hidden rounded-[2rem] bg-white shadow-[0_18px_50px_rgb(16_19_13/0.08)] ring-1 ring-black/5 transition duration-300 group-hover:ring-[var(--brand-lime-dark)]/35 group-hover:shadow-[0_28px_70px_rgb(16_19_13/0.12)]">
-        <div className="relative aspect-[16/10] sm:aspect-[21/9]">
+    <Link href={program.href} className="group block h-full">
+      <article className="interactive-lift h-full overflow-hidden rounded-[2rem] bg-white shadow-[0_18px_50px_rgb(16_19_13/0.08)] ring-1 ring-black/5 transition duration-300 group-hover:ring-[var(--brand-lime-dark)]/35 group-hover:shadow-[0_28px_70px_rgb(16_19_13/0.12)]">
+        <div className="relative aspect-[16/9]">
           <Image
             src={program.image}
             alt={program.titleEn}
             fill
             className="object-cover transition duration-300 group-hover:scale-[1.02]"
-            sizes="(max-width: 1024px) 100vw, 66vw"
+            sizes="(max-width: 1024px) 100vw, 50vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+          {program.imageHasText ? null : (
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+          )}
           {program.badgeEn ? (
-            <span className="absolute left-5 top-5 rounded-lg bg-[var(--brand-lime)] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--brand-black)] shadow-sm">
+            <span
+              className={`absolute rounded-lg bg-[var(--brand-lime)] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--brand-black)] shadow-sm ${
+                program.imageHasText ? "right-5 top-5" : "left-5 top-5"
+              }`}
+            >
               {program.badgeEn}
             </span>
           ) : null}
-          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-            <h3 className="text-2xl font-bold text-white sm:text-3xl">
-              {program.titleEn}
-            </h3>
-          </div>
+          {program.imageHasText ? null : (
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+              <h3 className="text-2xl font-bold text-white sm:text-3xl">
+                {program.titleEn}
+              </h3>
+            </div>
+          )}
         </div>
         <div className="p-5 sm:p-6">
+          {program.imageHasText ? (
+            <h3 className="mb-2 text-xl font-bold sm:text-2xl">{program.titleEn}</h3>
+          ) : null}
           <p className="text-base leading-relaxed text-[var(--brand-black)]/75">
             {program.descriptionEn}
           </p>
@@ -45,8 +56,9 @@ function ProgramCard({ program }: { program: Program }) {
 
 function ComingSoonTeaser() {
   return (
-    <article className="brand-grid relative flex h-full min-h-72 flex-col justify-between overflow-hidden rounded-[2rem] border border-[var(--brand-black)]/10 bg-[var(--brand-mist)] p-6 sm:p-8">
-      <div>
+    <article className="relative flex h-full flex-col justify-between gap-2 overflow-hidden sm:flex-row sm:items-end rounded-[2rem] border border-[var(--brand-black)]/10 bg-[var(--brand-mist)] p-6 sm:p-8">
+      <div className="brand-grid pointer-events-none absolute inset-0" aria-hidden />
+      <div className="relative">
         <p className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--brand-black)]/40">
           Coming soon
         </p>
@@ -60,7 +72,7 @@ function ComingSoonTeaser() {
       <WhatsAppButton
         location="hub-programs-coming-soon"
         variant="outline"
-        className="mt-6 w-full sm:w-auto"
+        className="relative mt-6 w-full shrink-0 sm:mt-0 sm:w-auto"
         message={siteConfig.hubWhatsappMessage}
       >
         {hubPrograms.comingSoonCtaEn}
@@ -83,10 +95,12 @@ export function ProgramsSection() {
           {hubPrograms.subtitleEn}
         </p>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1.45fr_0.55fr] lg:items-stretch">
+        <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:items-stretch">
           {programs.map((program) => (
             <ProgramCard key={program.id} program={program} />
           ))}
+        </div>
+        <div className="mt-6">
           <ComingSoonTeaser />
         </div>
       </div>

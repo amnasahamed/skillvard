@@ -53,7 +53,7 @@ export const hubPrograms = {
   eyebrowEn: "Courses",
   titleEn: "Start here",
   subtitleEn:
-    "One program live today. More skill-based courses launching soon.",
+    "Two programs live today. More skill-based courses launching soon.",
   comingSoonTitleEn: "More skill courses",
   comingSoonBodyEn:
     "Practical programs for the job market are on the way. Reach out if you'd like early updates.",
@@ -68,7 +68,7 @@ export const hubHow = {
     {
       number: "01",
       titleEn: "Pick your path",
-      bodyEn: "Choose NIOS today, or tell us what skill you want to build next.",
+      bodyEn: "Choose NIOS or TeachUp today, or tell us what skill you want to build next.",
     },
     {
       number: "02",
@@ -114,7 +114,7 @@ export const hubContact = {
   eyebrowEn: "Contact",
   titleEn: "Let's talk",
   bodyEn:
-    "Questions about NIOS, upcoming courses, or whether Skillvard is right for you — we're happy to help.",
+    "Questions about NIOS, TeachUp, upcoming courses, or whether Skillvard is right for you — we're happy to help.",
   ctaWhatsapp: "Chat on WhatsApp",
   ctaEmail: "Send an email",
   hoursEn: "We typically reply on WhatsApp within a few hours.",
@@ -125,6 +125,7 @@ export const hubNav = [
   { href: "/#programs", label: "Courses" },
   { href: "/#how", label: "How it works" },
   { href: "/nios-plus-two", label: "NIOS Plus Two" },
+  { href: "/teachup", label: "TeachUp" },
   { href: "/#contact", label: "Contact" },
 ];
 

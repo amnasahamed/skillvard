@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/nios-plus-two",
     "/nios-plus-two/guide",
+    "/teachup",
     "/terms-and-conditions",
     "/privacy-policy",
     "/cancellation-and-refund",

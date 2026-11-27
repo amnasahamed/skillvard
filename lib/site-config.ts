@@ -6,6 +6,8 @@ export const siteConfig = {
   whatsappNumber: "918129310715",
   hubWhatsappMessage:
     "Hi, I'd like to learn more about Skillvard courses. Can you help?",
+  teachupWhatsappMessage:
+    "Hi, I'd like to know more about the TeachUp online teaching & AI tools course (Malayalam).",
   whatsappMessage:
     "ഹായ്, NIOS Plus Two-യെ കുറിച്ച് സംസാരിക്കാൻ ആഗ്രഹിക്കുന്നു. ഒരുപാട് സംശയങ്ങളുണ്ട് — സഹായിക്കുമോ?",
   phone: "+91 81293 10715",
